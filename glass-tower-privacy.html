@@ -46,19 +46,20 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
   <header>
     <span class="eyebrow">Privacy Policy</span>
     <h1>Glass Tower: Gem Smash</h1>
-    <div class="meta"><span>Developer: Faisal Alkaabneh</span><span>Effective: 24 November 2026</span><span>Platforms: iOS and Android</span></div>
+    <div class="meta"><span>Developer: Faisal Alkaabneh</span><span>Effective: 1 December 2026</span><span>Platforms: iOS and Android</span></div>
   </header>
 
   <section>
-    <p>Glass Tower is a free puzzle game where you shatter colored glass to free a gem. This policy explains what happens with your information when you play. The short version: the developer does not collect your personal data. On iPhone, the game can show an optional video ad from Google AdMob, and Google collects some device data to show that ad, as described below.</p>
+    <p>Glass Tower is a free puzzle game where you shatter colored glass to free a gem. This policy explains what happens with your information when you play. The short version: the developer does not collect your personal data. The game shows ads from Google AdMob, and on iPhone it uses Google Analytics for Firebase to count installs and measure how the game is used. Google collects some device data for these, as described below.</p>
   </section>
 
   <div class="manifest" role="table" aria-label="Data collected by Glass Tower">
     <div class="row" role="row"><span role="columnheader">Data item</span><span role="columnheader">Collected</span></div>
     <div class="row" role="row"><span role="cell">Name, email, phone, or account details</span><span class="nil" role="cell">NIL</span></div>
-    <div class="row" role="row"><span role="cell">Approximate location (from IP address, by Google AdMob, iOS only)</span><span class="nil" role="cell">ADS</span></div>
-    <div class="row" role="row"><span role="cell">Device and advertising identifiers (by Google AdMob, iOS only, IDFA only if you allow tracking)</span><span class="nil" role="cell">ADS</span></div>
-    <div class="row" role="row"><span role="cell">Ad interactions, performance and crash data (by Google AdMob, iOS only)</span><span class="nil" role="cell">ADS</span></div>
+    <div class="row" role="row"><span role="cell">Approximate location (from IP address, by Google AdMob and Google Analytics for Firebase)</span><span class="nil" role="cell">ADS</span></div>
+    <div class="row" role="row"><span role="cell">Device and advertising identifiers (by Google AdMob and Google Analytics for Firebase; on iPhone the IDFA only if you allow tracking)</span><span class="nil" role="cell">ADS</span></div>
+    <div class="row" role="row"><span role="cell">Ad interactions, performance and crash data (by Google AdMob)</span><span class="nil" role="cell">ADS</span></div>
+    <div class="row" role="row"><span role="cell">App usage events such as app opens, sessions and time played (by Google Analytics for Firebase, iOS)</span><span class="nil" role="cell">ANALYTICS</span></div>
     <div class="row" role="row"><span role="cell">Purchases or payment information</span><span class="nil" role="cell">NIL</span></div>
   </div>
 
@@ -73,13 +74,22 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
   </section>
 
   <section>
-    <h2>Optional video ads (iPhone)</h2>
+    <h2>Ads (iPhone and Android)</h2>
     <ul>
       <li>The game shows a short, skippable ad between levels (every two finished levels), unless you buy "Remove Ads". You can also choose to watch optional videos for an extra move, a hint, a shuffle or double gems.</li>
       <li>These videos are provided by Google AdMob (Google LLC). To show and measure them, Google's SDK may collect your device's advertising identifier, approximate location derived from your IP address, information about the ads you see and interact with, and performance and crash data.</li>
-      <li>The first time you open the game, iOS asks whether the app may track you. If you choose "Ask App Not to Track", Google does not receive your device's advertising identifier (IDFA) and shows non-personalized ads.</li>
+      <li>On iPhone, the first time you open the game, iOS asks whether the app may track you. If you choose "Ask App Not to Track", Google does not receive your device's advertising identifier (IDFA) and shows non-personalized ads.</li>
       <li>If you are in the EEA, the UK or Switzerland, you are asked for consent before personalized ads are shown.</li>
       <li>Google's use of this data is covered by Google's Privacy Policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>App analytics (iPhone)</h2>
+    <ul>
+      <li>The iPhone version uses Google Analytics for Firebase (Google LLC) to count installs, measure our ad campaigns, and understand how the game is used, for example app opens, sessions and time played.</li>
+      <li>To do this, Google's SDK may collect app usage events, device information, an app instance identifier, the advertising identifier (IDFA, only if you allow tracking) and approximate location derived from your IP address.</li>
+      <li>This data is not linked to your name or contact details, because the game has no accounts. It is processed under Google's Privacy Policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
     </ul>
   </section>
 
@@ -87,9 +97,8 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
     <h2>What the developer does not do</h2>
     <ul>
       <li>The developer does not collect, store or sell your personal information.</li>
-      <li>There is no account or sign-in. Gems, skins and the optional "Remove Ads" purchase are stored only on your device; purchases are processed by Apple and the developer never sees your payment details.</li>
+      <li>There is no account or sign-in. Gems, skins and the optional "Remove Ads" purchase are stored only on your device; purchases are processed by Apple or Google Play and the developer never sees your payment details.</li>
       <li>The game can be played offline; ads simply don't load without internet.</li>
-      <li>The Android version currently shows no ads.</li>
     </ul>
   </section>
 
@@ -117,10 +126,11 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
     <p>لعبة Glass Tower لعبة ألغاز مجانية، بتكسر فيها الزجاج الملون عشان تحرر الجوهرة. المطوّر لا يجمع أي بيانات شخصية عنك.</p>
     <ul>
       <li>تقدّمك في اللعبة (المراحل والنجوم والإعدادات) محفوظ على جهازك فقط، ولا يُرسل لأي جهة.</li>
-      <li>على الآيفون: يظهر إعلان قصير يمكن تخطّيه بين المراحل (كل مرحلتين)، إلا إذا اشتريت "إزالة الإعلانات". ويمكنك اختيار مشاهدة فيديوهات للحصول على حركة إضافية أو تلميح أو خلط اللوحة أو مضاعفة الجواهر.</li>
+      <li>يظهر إعلان قصير يمكن تخطّيه بين المراحل (كل مرحلتين)، إلا إذا اشتريت "إزالة الإعلانات". ويمكنك اختيار مشاهدة فيديوهات للحصول على حركة إضافية أو تلميح أو خلط اللوحة أو مضاعفة الجواهر.</li>
       <li>هذه الإعلانات من Google AdMob، وقد تجمع Google معرّف الجهاز الإعلاني، والموقع التقريبي من عنوان IP، وبيانات التفاعل مع الإعلانات والأداء والأعطال، وفق سياسة خصوصية Google.</li>
-      <li>يسألك iOS أول مرة إن كنت تسمح بالتتبّع. إذا رفضت، لا تحصل Google على معرّف IDFA وتظهر إعلانات غير مخصّصة.</li>
-      <li>لا توجد حسابات. الجواهر والأشكال وشراء "إزالة الإعلانات" محفوظة على جهازك فقط، والدفع تتم معالجته عبر Apple ولا يرى المطوّر بيانات الدفع. نسخة أندرويد حالياً بدون إعلانات.</li>
+      <li>على الآيفون، يسألك iOS أول مرة إن كنت تسمح بالتتبّع. إذا رفضت، لا تحصل Google على معرّف IDFA وتظهر إعلانات غير مخصّصة.</li>
+      <li>على الآيفون، تستخدم اللعبة Google Analytics for Firebase لعدّ مرات التنزيل وقياس الإعلانات ومعرفة طريقة استخدام اللعبة (مثل فتح التطبيق ومدة اللعب). قد تجمع Google بيانات الاستخدام ومعلومات الجهاز ومعرّفاً للتطبيق والموقع التقريبي، دون ربطها باسمك أو بيانات التواصل.</li>
+      <li>لا توجد حسابات. الجواهر والأشكال وشراء "إزالة الإعلانات" محفوظة على جهازك فقط، والدفع تتم معالجته عبر Apple أو Google Play ولا يرى المطوّر بيانات الدفع.</li>
       <li>عند حذف اللعبة يُحذف التقدّم المحفوظ.</li>
     </ul>
     <p>للتواصل: <span class="email" dir="ltr">faisalkaabneh@gmail.com</span></p>
