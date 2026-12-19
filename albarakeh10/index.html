@@ -99,10 +99,12 @@ footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.
  .tall .unit{padding:8px 9px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 #concept{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:rgba(11,15,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,178,122,.4);color:#f1dcb3;font-size:11.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:60;background:#0b0f14;display:grid;place-items:center;transition:opacity .6s;text-align:center}#loader b{display:block;font-size:34px;color:#f1dcb3;margin-bottom:10px}#loader span{font-size:14px;opacity:.75}#loader i{font-style:normal;color:#d6b27a}
 </style>
 </head>
 <body>
 <div id="load"></div>
+<div id="loader"><div><b>البركة 10</b><span>جاري تجهيز المشهد <i id="lpct">0%</i></span></div></div>
 <div id="concept">نموذج تجريبي من Harb Studio · ليس الموقع الرسمي</div>
 <div id="stage"><canvas id="cv"></canvas><div id="shade"></div></div>
 <header>
@@ -210,9 +212,9 @@ const mob=matchMedia('(max-width:799px)').matches;const S=mob?'m':'d';
 const cv=document.getElementById('cv'),cx=cv.getContext('2d',{alpha:false});
 const fr=new Array(N);let loaded=0;const bar=document.getElementById('load');
 const pad=i=>String(i).padStart(3,'0');
-const loadImg=src=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const loadImg=src=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(()=>r(im),()=>r(im))};im.onerror=()=>r(null);im.src=src});
 const order=[0,N-1];for(let s=128;s>=1;s=Math.floor(s/2)){for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i)}
-let k=0;async function w(){while(k<order.length){const i=order[k++];fr[i]=await loadImg('frames/'+S+'/f_'+pad(i)+'.webp');loaded++;bar.style.width=(loaded/N*100)+'%';if(loaded>=N)bar.style.opacity=0;draw(true)}}
+let k=0;async function w(){while(k<order.length){const i=order[k++];fr[i]=await loadImg('frames/'+S+'/f_'+pad(i)+'.webp');loaded++;bar.style.width=(loaded/N*100)+'%';const lp=document.getElementById('lpct');if(lp)lp.textContent=Math.round(loaded/N*100)+'%';if(loaded>=N){bar.style.opacity=0;const L=document.getElementById('loader');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),600)}}draw(true)}}
 w();w();w();w();
 const near=i=>{if(fr[i])return fr[i];for(let d=1;d<N;d++){if(fr[i-d])return fr[i-d];if(fr[i+d])return fr[i+d]}return null};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -223,7 +225,7 @@ function buildMap(){const secs=[...document.querySelectorAll('main section')];co
   MAP=ANCH.map(([i,fr,f])=>[cl((secs[i].offsetTop+secs[i].offsetHeight*fr-innerHeight*.5)/max,0,1),f]);MAP[0][0]=0;MAP.push([1,352]);
   for(let i=1;i<MAP.length;i++)if(MAP[i][0]<MAP[i-1][0])MAP[i][0]=MAP[i-1][0];}
 function frameAt(p){for(let i=0;i<MAP.length-1;i++){const[a,fa]=MAP[i],[b,fb]=MAP[i+1];if(p<=b){const t=b>a?ease(cl((p-a)/(b-a),0,1)):1;return fa+(fb-fa)*t}}return N-1}
-function size(){buildMap();const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
+function size(){buildMap();const dpr=Math.min(devicePixelRatio||1,mob?2:1.25);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
 addEventListener('resize',size);
 const off=document.createElement('canvas');off.width=48;off.height=27;const ox=off.getContext('2d');
 const U={A:[0.36998,0.38455],D:[0.56167,0.38455],B:[0.37100,0.60794],C:[0.56118,0.60794]};
@@ -243,7 +245,7 @@ function draw(force,fv){
     const top0=cv.height*.10,bh=cv.height*.54;let s=bh/ih;const sp=cv.width*1.35/iw;s=s+(Math.min(s,sp)-s)*plan;
     dw=iw*s;dh=ih*s;const fx=.5-.03*plan-.1*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=top0+(bh-dh)/2;
   }else{const s=Math.max(cv.width/iw,cv.height/ih);dw=iw*s;dh=ih*s;x=(cv.width-dw)/2;y=(cv.height-dh)/2}
-  cx.drawImage(A,x,y,dw,dh);if(B&&t>0.01){cx.globalAlpha=t;cx.drawImage(B,x,y,dw,dh);cx.globalAlpha=1}
+  cx.drawImage(t>.5&&B?B:A,x,y,dw,dh);
   if(mob){const top0=cv.height*.10,bh=cv.height*.54;let g=cx.createLinearGradient(0,top0-2,0,top0+cv.height*.07);g.addColorStop(0,'rgba(11,15,20,1)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,top0-2,cv.width,cv.height*.07+2);
     g=cx.createLinearGradient(0,top0+bh-cv.height*.1,0,top0+bh+2);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,top0+bh-cv.height*.1,cv.width,cv.height*.1+2);
     cx.fillStyle='rgba(11,15,20,.6)';cx.fillRect(0,0,cv.width,top0);cx.fillRect(0,top0+bh,cv.width,cv.height-top0-bh);}
@@ -251,7 +253,7 @@ function draw(force,fv){
   for(const key in tags){const el=tags[key];if(plan>.5){el.style.left=((x+U[key][0]*dw)/dpr)+'px';el.style.top=((y+(1-U[key][1])*dh)/dpr)+'px';el.style.opacity=(plan-.5)*2}else el.style.opacity=0}
 }
 function loop(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?cl(scrollY/max,0,1):0;const tf=frameAt(p);
-  if(curF<0)curF=tf;const d=tf-curF;curF+=Math.abs(d)<.02?d:d*.14;draw(false,curF);requestAnimationFrame(loop)}
+  if(curF<0)curF=tf;const d=tf-curF;let st=d*.1;const mx=1.6;if(st>mx)st=mx;if(st<-mx)st=-mx;curF+=Math.abs(d)<.3?d:st;draw(false,Math.round(curF));requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 size();
 const secs=[...document.querySelectorAll('main section')],rail=document.getElementById('rail');
