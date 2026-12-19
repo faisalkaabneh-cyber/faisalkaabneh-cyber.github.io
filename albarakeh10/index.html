@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="frames/m/f_000.webp" media="(max-width:799px)">
-<link rel="preload" as="image" href="frames/d/f_000.webp" media="(min-width:800px)">
+<link rel="preload" as="image" href="frames/d/f_000.webp">
 <style>
 :root{--gold:#d6b27a;--gold2:#f1dcb3;--green:#0f6b45;--ink:#0b0f14;--glass:rgba(14,18,24,.55);--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -77,6 +76,7 @@ footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.
  #shade{display:none}
  section{padding:0 16px 7vh;min-height:85svh}
  section.hero{padding-bottom:12svh}
+ .hero .card *{text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
  section.open{min-height:190svh;align-items:flex-start;padding-top:62svh}
  .card{max-width:none;width:100%;padding:20px 18px}
  h2{font-size:24px}
@@ -93,9 +93,11 @@ footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.
 .tag b{color:var(--gold2);margin-left:6px}
 .tag.hot{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0f14;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 6px rgba(214,178,122,.25)}
 .tag.hot b{color:#0b0f14}
-@media (max-width:799px){.tag{font-size:11px;padding:4px 8px}
+@media (max-width:799px){.tag{font-size:11px;padding:4px 8px;z-index:5}
+ .tall .card .kicker{display:none}
+ section.tall{padding-bottom:3svh}
  section.tall{align-items:flex-start;padding-top:0}
- .tall .card{position:sticky;top:63svh;padding:14px 14px 12px}
+ .tall .card{position:sticky;top:67svh;padding:14px 14px 12px}
  .tall .card p,.tall .card .note{display:none}
  .tall h2{font-size:20px;margin-bottom:6px}
  .tall .units{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -212,7 +214,7 @@ footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.
 <script>
 (()=>{
 const N=353;
-const mob=matchMedia('(max-width:799px)').matches;const S=mob?'m':'d';
+const mob=matchMedia('(max-width:799px)').matches;const S='d';
 const cv=document.getElementById('cv'),cx=cv.getContext('2d',{alpha:false});
 const fr=new Array(N),hf=new Array(N-1),qa=new Array(N-1),qc=new Array(N-1);let loaded=0;const bar=document.getElementById('load');
 const pad=i=>String(i).padStart(3,'0');
@@ -237,7 +239,7 @@ function buildMap(){const secs=[...document.querySelectorAll('main section')];co
   MAP=ANCH.map(([i,fr,f])=>[cl((secs[i].offsetTop+secs[i].offsetHeight*fr-innerHeight*.5)/max,0,1),f]);MAP[0][0]=0;MAP.push([1,352]);
   for(let i=1;i<MAP.length;i++)if(MAP[i][0]<MAP[i-1][0])MAP[i][0]=MAP[i-1][0];}
 function frameAt(p){for(let i=0;i<MAP.length-1;i++){const[a,fa]=MAP[i],[b,fb]=MAP[i+1];if(p<=b){const t=b>a?ease(cl((p-a)/(b-a),0,1)):1;return fa+(fb-fa)*t}}return N-1}
-function size(){buildMap();const dpr=Math.min(devicePixelRatio||1,mob?2:1.25);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
+function size(){buildMap();const dpr=Math.min(devicePixelRatio||1,mob?1.5:1.25);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
 addEventListener('resize',size);
 const off=document.createElement('canvas');off.width=48;off.height=27;const ox=off.getContext('2d');
 const U={A:[0.56118,0.60794],B:[0.37100,0.60794],C:[0.56167,0.38455],D:[0.36998,0.38455]};
@@ -252,14 +254,12 @@ function draw(force,fv){
   const plan=f<200?cl(1-(200-f)/14,0,1):f>250?cl(1-(f-250)/12,0,1):1;
   cx.fillStyle='#0b0f14';cx.fillRect(0,0,cv.width,cv.height);
   if(mob){
-    // full-bleed hero visual: fills the top ~3/4 of the screen and fades into the page colour (no blurred bands)
-    const bh=cv.height*.68;const s=bh/ih;dw=iw*s;dh=ih*s;
-    const fx=.47-.01*plan-.07*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=0;
+    // full-screen visual (cover), panned to keep the building / floor plan centred
+    const s=cv.height/ih;dw=iw*s;dh=ih*s;
+    const fx=.47-.005*plan-.06*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=0;
   }else{const s=Math.max(cv.width/iw,cv.height/ih);dw=iw*s;dh=ih*s;x=(cv.width-dw)/2;y=(cv.height-dh)/2}
   cx.drawImage(A,x,y,dw,dh);
-  if(mob){const H=cv.height,bh=H*.68;let g=cx.createLinearGradient(0,0,0,H*.16);g.addColorStop(0,'rgba(11,15,20,.75)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,H*.16);
-    g=cx.createLinearGradient(0,bh*.62,0,bh);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(.7,'rgba(11,15,20,.82)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,bh*.62,cv.width,bh*.38+1);
-    cx.fillStyle='#0b0f14';cx.fillRect(0,bh,cv.width,H-bh);}
+  if(mob){const H=cv.height;let g=cx.createLinearGradient(0,0,0,H*.12);g.addColorStop(0,'rgba(11,15,20,.55)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,H*.12);}
   const dpr=cv.width/innerWidth;
   for(const key in tags){const el=tags[key];if(plan>.5){el.style.left=((x+U[key][0]*dw)/dpr)+'px';el.style.top=((y+(1-U[key][1])*dh)/dpr)+'px';el.style.opacity=(plan-.5)*2}else el.style.opacity=0}
 }
