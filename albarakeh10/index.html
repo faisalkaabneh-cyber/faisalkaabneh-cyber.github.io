@@ -213,12 +213,14 @@ footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.
 const N=353;
 const mob=matchMedia('(max-width:799px)').matches;const S=mob?'m':'d';
 const cv=document.getElementById('cv'),cx=cv.getContext('2d',{alpha:false});
-const fr=new Array(N);let loaded=0;const bar=document.getElementById('load');
+const fr=new Array(N),hf=new Array(N-1);let loaded=0;const bar=document.getElementById('load');
 const pad=i=>String(i).padStart(3,'0');
 const loadImg=src=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(()=>r(im),()=>r(im))};im.onerror=()=>r(null);im.src=src});
 const order=[0,N-1];for(let s=128;s>=1;s=Math.floor(s/2)){for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i)}
 let k=0;async function w(){while(k<order.length){const i=order[k++];fr[i]=await loadImg('frames/'+S+'/f_'+pad(i)+'.webp');loaded++;bar.style.width=(loaded/N*100)+'%';const lp=document.getElementById('lpct');if(lp)lp.textContent=Math.round(loaded/N*100)+'%';if(loaded>=N){bar.style.opacity=0;const L=document.getElementById('loader');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),600)}}draw(true)}}
-w();w();w();w();
+let hk=0;const hord=[];for(let s=64;s>=1;s=Math.floor(s/2)){for(let i=0;i<N-1;i+=s)if(!hord.includes(i))hord.push(i)}
+async function hw(){while(hk<hord.length){const i=hord[hk++];hf[i]=await loadImg('frames/'+S+'/h_'+pad(i)+'.webp')}}
+w();w();w();w();const hc=setInterval(()=>{if(loaded>=N){clearInterval(hc);hw();hw();hw()}},200);
 const near=i=>{if(fr[i])return fr[i];for(let d=1;d<N;d++){if(fr[i-d])return fr[i-d];if(fr[i+d])return fr[i+d]}return null};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 // scroll progress -> frame (one continuous camera path)
@@ -238,7 +240,7 @@ let curF=-1;
 function draw(force,fv){
   const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?cl(scrollY/max,0,1):0;
   const tf=frameAt(p);if(curF<0||force===true&&fv===undefined)curF=tf;const f=fv!==undefined?fv:curF;if(force!==true&&Math.abs(f-lastF)<.02)return;lastF=f;
-  const i0=Math.floor(f),i1=Math.min(N-1,i0+1),t=f-i0;const A=near(i0),B=near(i1);if(!A)return;
+  const i0=Math.floor(f),i1=Math.min(N-1,i0+1),t=f-i0;let A=near(i0);const B=near(i1);if(!A)return;const H=hf[i0];if(t>=.25&&t<.75&&H)A=H;else if(t>=.5&&B)A=B;
   const iw=A.naturalWidth,ih=A.naturalHeight;let x,y,dw,dh;
   const plan=f<200?cl(1-(200-f)/14,0,1):f>250?cl(1-(f-250)/12,0,1):1;
   cx.fillStyle='#0b0f14';cx.fillRect(0,0,cv.width,cv.height);
@@ -248,7 +250,7 @@ function draw(force,fv){
     const top0=cv.height*.10,bh=cv.height*.54;let s=bh/ih;const sp=cv.width*1.35/iw;s=s+(Math.min(s,sp)-s)*plan;
     dw=iw*s;dh=ih*s;const fx=.5-.03*plan-.1*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=top0+(bh-dh)/2;
   }else{const s=Math.max(cv.width/iw,cv.height/ih);dw=iw*s;dh=ih*s;x=(cv.width-dw)/2;y=(cv.height-dh)/2}
-  cx.drawImage(A,x,y,dw,dh);if(B&&B!==A&&t>.01){cx.globalAlpha=t;cx.drawImage(B,x,y,dw,dh);cx.globalAlpha=1}
+  cx.drawImage(A,x,y,dw,dh);
   if(mob){const top0=cv.height*.10,bh=cv.height*.54;let g=cx.createLinearGradient(0,top0-2,0,top0+cv.height*.07);g.addColorStop(0,'rgba(11,15,20,1)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,top0-2,cv.width,cv.height*.07+2);
     g=cx.createLinearGradient(0,top0+bh-cv.height*.1,0,top0+bh+2);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,top0+bh-cv.height*.1,cv.width,cv.height*.1+2);
     cx.fillStyle='rgba(11,15,20,.6)';cx.fillRect(0,0,cv.width,top0);cx.fillRect(0,top0+bh,cv.width,cv.height-top0-bh);}
@@ -269,7 +271,7 @@ const fm=n=>Math.round(n).toLocaleString('en-US');const $=id=>document.getElemen
 function calc(){const pr=+$('price').value||0,dp=+$('dp').value,m=+$('months').value;$('dpv').textContent=dp;$('mv').textContent=m;const d=pr*dp/100;$('r1').textContent=fm(d)+' د.أ';$('r2').textContent=fm((pr-d)/m)+' د.أ'}
 ['price','dp','months'].forEach(i=>$(i).addEventListener('input',calc));calc();
 window.__setP=p=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p*max);curF=frameAt(p);draw(true,curF)};
-window.__ready=()=>loaded>=N;
+window.__ready=()=>loaded>=N;window.__hready=()=>hk>=hord.length;
 })();
 </script>
 </body>
