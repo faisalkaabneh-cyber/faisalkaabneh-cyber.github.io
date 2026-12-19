@@ -46,16 +46,17 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
   <header>
     <span class="eyebrow">Privacy Policy</span>
     <h1>Glass Tower: Gem Smash</h1>
-    <div class="meta"><span>Developer: Faisal Alkaabneh</span><span>Effective: 1 December 2026</span><span>Platforms: iOS and Android</span></div>
+    <div class="meta"><span>Developer: Faisal Alkaabneh</span><span>Effective: 19 December 2026</span><span>Platforms: iOS and Android</span></div>
   </header>
 
   <section>
-    <p>Glass Tower is a free puzzle game where you shatter colored glass to free a gem. This policy explains what happens with your information when you play. The short version: the developer does not collect your personal data. The game shows ads from Google AdMob, and on iPhone it uses Google Analytics for Firebase to count installs and measure how the game is used. Google collects some device data for these, as described below.</p>
+    <p>Glass Tower is a free puzzle game where you shatter colored glass to free a gem. This policy explains what happens with your information when you play. The short version: the developer does not collect your personal data. If you take part in the world leaderboard, your chosen player name, your star count, your phone's country setting and an anonymous player ID are stored so other players can see the rankings. The game shows ads from Google AdMob, and on iPhone it uses Google Analytics for Firebase to count installs and measure how the game is used. Google collects some device data for these, as described below.</p>
   </section>
 
   <div class="manifest" role="table" aria-label="Data collected by Glass Tower">
     <div class="row" role="row"><span role="columnheader">Data item</span><span role="columnheader">Collected</span></div>
-    <div class="row" role="row"><span role="cell">Name, email, phone, or account details</span><span class="nil" role="cell">NIL</span></div>
+    <div class="row" role="row"><span role="cell">Real name, email, phone, or account details</span><span class="nil" role="cell">NIL</span></div>
+    <div class="row" role="row"><span role="cell">Leaderboard: the player name you choose (or "Player 1234"), star totals, your phone's country setting, platform, and an anonymous player ID (stored in Google Firebase)</span><span class="nil" role="cell">LEADERBOARD</span></div>
     <div class="row" role="row"><span role="cell">Approximate location (from IP address, by Google AdMob and Google Analytics for Firebase)</span><span class="nil" role="cell">ADS</span></div>
     <div class="row" role="row"><span role="cell">Device and advertising identifiers (by Google AdMob and Google Analytics for Firebase; on iPhone the IDFA only if you allow tracking)</span><span class="nil" role="cell">ADS</span></div>
     <div class="row" role="row"><span role="cell">Ad interactions, performance and crash data (by Google AdMob)</span><span class="nil" role="cell">ADS</span></div>
@@ -65,7 +66,19 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
 
   <section>
     <h2>Game progress stays on your device</h2>
-    <p>Your levels, stars, scores, and settings (sound, music, and haptics) are saved only on your device. They are never sent to the developer or to any server. Deleting the app deletes this saved progress.</p>
+    <p>Your levels, stars, gems and settings (sound, music, haptics and sky) are saved only on your device. Deleting the app deletes this saved progress. The only game data that leaves your device is the leaderboard information described below.</p>
+  </section>
+
+  <section>
+    <h2>World leaderboard</h2>
+    <ul>
+      <li>The game has a world leaderboard shared by iPhone and Android players. To take part, the game creates an anonymous player ID with Google Firebase Authentication. There is no sign-in and no email, phone number or real name is asked for.</li>
+      <li>The leaderboard stores, in Google Cloud Firestore (Google LLC): the player name you choose (until you choose one it shows "Player" and a number), your total stars, your stars this week and last week, the country set on your phone (for example "JO"), whether you play on iPhone or Android, and the time of your last update.</li>
+      <li>Other players can see your player name, stars and rank. Please do not use your real name or anything personal as your player name. Names with offensive words are refused.</li>
+      <li>You can press and hold another player's name to report it or block it. A report sends that player's ID and name to the developer for review, together with your anonymous player ID; blocking hides the name on your phone. Names that break these rules are removed.</li>
+      <li>You can leave the leaderboard at any time in Settings → Delete My Leaderboard Data. This deletes your leaderboard entry and your anonymous player ID from the server and stops your scores from being shared. You can join again later. You can also email the developer to ask for deletion.</li>
+      <li>This data is used only to run the leaderboard and its rewards. It is not used for advertising, not sold and not shared with anyone else.</li>
+    </ul>
   </section>
 
   <section>
@@ -97,7 +110,7 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
     <h2>What the developer does not do</h2>
     <ul>
       <li>The developer does not collect, store or sell your personal information.</li>
-      <li>There is no account or sign-in. Gems, skins and the optional "Remove Ads" purchase are stored only on your device; purchases are processed by Apple or Google Play and the developer never sees your payment details.</li>
+      <li>There is no account or sign-in (the leaderboard uses only an anonymous player ID). Gems, skins and the optional "Remove Ads" purchase are stored only on your device; purchases are processed by Apple or Google Play and the developer never sees your payment details.</li>
       <li>The game can be played offline; ads simply don't load without internet.</li>
     </ul>
   </section>
@@ -130,6 +143,8 @@ footer{font-size:13px;color:var(--muted);font-family:var(--mono)}
       <li>هذه الإعلانات من Google AdMob، وقد تجمع Google معرّف الجهاز الإعلاني، والموقع التقريبي من عنوان IP، وبيانات التفاعل مع الإعلانات والأداء والأعطال، وفق سياسة خصوصية Google.</li>
       <li>على الآيفون، يسألك iOS أول مرة إن كنت تسمح بالتتبّع. إذا رفضت، لا تحصل Google على معرّف IDFA وتظهر إعلانات غير مخصّصة.</li>
       <li>على الآيفون، تستخدم اللعبة Google Analytics for Firebase لعدّ مرات التنزيل وقياس الإعلانات ومعرفة طريقة استخدام اللعبة (مثل فتح التطبيق ومدة اللعب). قد تجمع Google بيانات الاستخدام ومعلومات الجهاز ومعرّفاً للتطبيق والموقع التقريبي، دون ربطها باسمك أو بيانات التواصل.</li>
+      <li>قائمة الأبطال العالمية: تنشئ اللعبة معرّف لاعب مجهول عبر Google Firebase، دون تسجيل دخول أو بريد أو رقم هاتف. ويُحفظ في Google Firebase اسم اللاعب الذي تختاره، ومجموع نجومك ونجوم هذا الأسبوع والأسبوع الماضي، ودولة هاتفك، ونوع الجهاز. يرى اللاعبون الآخرون اسمك ونجومك وترتيبك، فلا تستخدم اسمك الحقيقي.</li>
+      <li>يمكنك الضغط مطولًا على اسم أي لاعب للإبلاغ عنه أو حظره، ويمكنك مغادرة قائمة الأبطال وحذف بياناتك منها في أي وقت من الإعدادات ← «حذف بياناتي من قائمة الأبطال».</li>
       <li>لا توجد حسابات. الجواهر والأشكال وشراء "إزالة الإعلانات" محفوظة على جهازك فقط، والدفع تتم معالجته عبر Apple أو Google Play ولا يرى المطوّر بيانات الدفع.</li>
       <li>عند حذف اللعبة يُحذف التقدّم المحفوظ.</li>
     </ul>
