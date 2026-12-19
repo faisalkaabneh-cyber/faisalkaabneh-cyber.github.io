@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البركة 10 · نموذج تجريبي من Harb Studio</title>
+<meta name="theme-color" content="#0b0f14">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="frames/m/f_000.webp" media="(max-width:799px)">
+<link rel="preload" as="image" href="frames/d/f_000.webp" media="(min-width:800px)">
+<style>
+:root{--gold:#d6b27a;--gold2:#f1dcb3;--green:#0f6b45;--ink:#0b0f14;--glass:rgba(14,18,24,.55);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#f4efe6;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b0f14}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shade{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,rgba(11,15,20,.55) 0%,rgba(11,15,20,0) 22%,rgba(11,15,20,0) 55%,rgba(11,15,20,.85) 100%)}
+#load{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:30;width:0;transition:width .3s,opacity .6s}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(180deg,rgba(11,15,20,.85),rgba(11,15,20,0));display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 22px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:14px}
+.brand i{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#1c8a5a,#0b5a39);display:grid;place-items:center;font-style:normal;color:#f1dcb3;font-family:"Cormorant Garamond",serif;font-size:19px;box-shadow:0 4px 18px rgba(15,107,69,.45)}
+.brand small{display:block;font-size:9.5px;letter-spacing:.08em;font-weight:400;opacity:.7}
+.cta{font-size:13px;font-weight:600;color:#0b0f14;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:9px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(214,178,122,.35)}
+#rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+#rail b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:.4s}
+#rail b.on{height:22px;border-radius:4px;background:var(--gold)}
+main{position:relative;z-index:10}
+section{min-height:115vh;display:flex;align-items:flex-end;padding:0 6vw 12vh}
+section.hero{min-height:100vh;align-items:flex-end}
+section.tall{min-height:190vh}
+.card{max-width:430px;background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:22px;padding:24px 24px 22px;opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.in .card{opacity:1;transform:none}
+.hero .card{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:560px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600;margin-bottom:10px}
+h1{font-size:clamp(46px,9vw,92px);font-weight:700;line-height:1;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+h1 span{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(15px,2.4vw,22px);letter-spacing:.34em;color:var(--gold2);margin-top:12px;direction:ltr;text-align:right}
+h2{font-size:clamp(25px,4.4vw,34px);font-weight:700;line-height:1.25;margin-bottom:10px}
+p{font-size:15.5px;line-height:1.85;color:rgba(244,239,230,.86)}
+.hero p{font-size:17px;max-width:440px;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hint{margin-top:26px;font-size:12.5px;opacity:.75;display:flex;align-items:center;gap:10px}
+.hint em{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px;position:relative}
+.hint em:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--gold2);font-weight:700}
+.stats small{font-size:11.5px;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(214,178,122,.45);color:var(--gold2)}
+.calc label{display:flex;justify-content:space-between;font-size:13px;margin:14px 0 8px;opacity:.9}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc input[type=number]{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;color:#fff;padding:11px 12px;font:inherit;font-size:16px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.res div{background:linear-gradient(160deg,rgba(214,178,122,.16),rgba(214,178,122,.04));border:1px solid rgba(214,178,122,.35);border-radius:14px;padding:12px}
+.res small{font-size:11.5px;opacity:.8}
+.res b{display:block;font-size:21px;color:var(--gold2);margin-top:2px}
+.note{font-size:11px;opacity:.55;margin-top:12px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:14px}
+.wa{background:#1faa59;color:#fff;box-shadow:0 8px 24px rgba(31,170,89,.35)}
+.call{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+footer{position:relative;z-index:10;text-align:center;font-size:11.5px;opacity:.55;padding:22px 16px calc(22px + env(safe-area-inset-bottom));background:#0b0f14}
+@media (min-width:800px){
+ section{align-items:center;justify-content:flex-start;padding:0 7vw}
+ section.hero{align-items:flex-end;padding-bottom:14vh}
+ #rail{left:auto;right:26px}
+}
+@media (max-width:799px){
+ #rail{display:none}
+ #shade{display:none}
+ section{padding:0 16px 7vh;min-height:110svh}
+ section.hero{padding-bottom:12svh}
+ .card{max-width:none;width:100%;padding:20px 18px}
+ h2{font-size:24px}
+ p{font-size:14.5px}
+}
+
+.units{display:grid;gap:8px;margin-top:14px}
+.unit{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;cursor:pointer;transition:.25s}
+.unit.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,178,122,.25)}
+.st{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.st.av{background:rgba(31,170,89,.18);color:#6be39a}.st.rs{background:rgba(232,185,49,.18);color:#f1d36d}.st.sd{background:rgba(220,90,90,.18);color:#ff9d9d}
+.tag{position:fixed;z-index:15;pointer-events:none;transform:translate(-50%,-50%) scale(.9);background:rgba(11,15,20,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.25);
+ font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;opacity:0;transition:opacity .35s,transform .35s,background .35s;white-space:nowrap}
+.tag b{color:var(--gold2);margin-left:6px}
+.tag.hot{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0f14;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 6px rgba(214,178,122,.25)}
+.tag.hot b{color:#0b0f14}
+@media (max-width:799px){.tag{font-size:11px;padding:4px 8px}
+ section.tall{align-items:flex-start;padding-top:0}
+ .tall .card{position:sticky;top:63svh;padding:14px 14px 12px}
+ .tall .card p,.tall .card .note{display:none}
+ .tall h2{font-size:20px;margin-bottom:6px}
+ .tall .units{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+ .tall .unit{padding:8px 9px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+#concept{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:rgba(11,15,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,178,122,.4);color:#f1dcb3;font-size:11.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="load"></div>
+<div id="concept">نموذج تجريبي من Harb Studio · ليس الموقع الرسمي</div>
+<div id="stage"><canvas id="cv"></canvas><div id="shade"></div></div>
+<header>
+  <div class="brand"><i>S</i><div>AL-SAUDI<small>REAL ESTATE · منذ 1985</small></div></div>
+  <a class="cta" href="https://wa.me/962799990330" target="_blank" rel="noopener">احجز زيارة</a>
+</header>
+<div id="rail"></div>
+
+<main>
+  <section class="hero">
+    <div class="card">
+      <div class="kicker">مكاتب تجارية · شارع المطار</div>
+      <h1>البركة 10<span>AL-BARAKEH 10</span></h1>
+      <p>عنوان عملك الجديد على واحد من أهم المحاور التجارية في عمّان.</p>
+      <div class="hint"><em></em> انزل واكتشف المبنى</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="kicker">التصميم</div>
+      <h2>حجر طبيعي وواجهة زجاجية كاملة</h2>
+      <p>برج حجري عليه شعار الشركة، وإطار حجري بيحضن واجهة زجاجية بتدخّل الضوء الطبيعي لكل مكتب، وحديقة على السطح.</p>
+      <div class="chips"><span>واجهة زجاجية</span><span>حجر طبيعي</span><span>حديقة سطح</span><span>محلات أرضية</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="kicker">الموقع</div>
+      <h2>على شارع المطار</h2>
+      <p>شارع المطار حلقة وصل بين عمّان وامتدادها الجديد، وقريب من شارع الأمير حسين (كوريدور عبدون) وطريق البحر الميت.</p>
+      <div class="stats">
+        <div><b>6</b><small>طوابق مكاتب</small></div>
+        <div><b>GF</b><small>طابق أرضي تجاري</small></div>
+        <div><b dir="ltr">9,812</b><small>م² مساحة</small></div>
+      </div>
+      <div class="note">المعلومات حسب صفحة المشروع على موقع الشركة.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="kicker">من جوا</div>
+      <h2>افتح المبنى</h2>
+      <p>كمّل نزول، والمبنى بينفتح قدامك لتشوف المكاتب طابق بطابق.</p>
+    </div>
+  </section>
+
+  <section class="tall">
+    <div class="card">
+      <div class="kicker">الطوابق والوحدات</div>
+      <h2>اختر مكتبك</h2>
+      <p>شوف الوحدات على المخطط مباشرة، واكبس على أي مكتب.</p>
+      <div class="units" id="units">
+        <div class="unit sel" data-u="0"><span>مكتب A · 120 م²</span><span class="st av">متاح</span></div>
+        <div class="unit" data-u="1"><span>مكتب B · 85 م²</span><span class="st rs">محجوز</span></div>
+        <div class="unit" data-u="2"><span>مكتب C · 150 م²</span><span class="st av">متاح</span></div>
+        <div class="unit" data-u="3"><span>مكتب D · 95 م²</span><span class="st sd">مُباع</span></div>
+      </div>
+      <div class="note">المساحات والحالة بيانات توضيحية لهذا النموذج.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card calc">
+      <div class="kicker">التمويل</div>
+      <h2>احسب قسطك</h2>
+      <label><span>سعر الوحدة (دينار)</span></label>
+      <input type="number" id="price" value="120000" min="10000" step="1000" inputmode="numeric">
+      <label><span>الدفعة الأولى</span><span><b id="dpv">10</b>%</span></label>
+      <input type="range" id="dp" min="5" max="50" value="10">
+      <label><span>مدة التقسيط</span><span><b id="mv">60</b> شهر</span></label>
+      <input type="range" id="months" min="12" max="120" step="6" value="60">
+      <div class="res">
+        <div><small>الدفعة الأولى</small><b id="r1">-</b></div>
+        <div><small>القسط الشهري</small><b id="r2">-</b></div>
+      </div>
+      <div class="note">حساب تقريبي بدون فوائد، والسعر مثال للتوضيح فقط.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="kicker">زورنا</div>
+      <h2>مكتبك الجاي بانتظارك</h2>
+      <p>تواصل معنا لتحجز زيارة للمشروع وتشوف المكاتب المتاحة على أرض الواقع.</p>
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/962799990330" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn call" href="tel:+96265332323">اتصل بنا</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="tag hot" id="t0">A <b>متاح</b></div>
+<div class="tag" id="t1">B <b>محجوز</b></div>
+<div class="tag" id="t2">C <b>متاح</b></div>
+<div class="tag" id="t3">D <b>مُباع</b></div>
+<footer>نموذج تصميم تجريبي (Concept) · مشهد ثلاثي الأبعاد مبني من تصاميم المشروع ومحسّن بالذكاء الاصطناعي · من إعداد Harb Studio</footer>
+
+<script>
+(()=>{
+const N=177;
+const mob=matchMedia('(max-width:799px)').matches;const S=mob?'m':'d';
+const cv=document.getElementById('cv'),cx=cv.getContext('2d',{alpha:false});
+const fr=new Array(N);let loaded=0;const bar=document.getElementById('load');
+const pad=i=>String(i).padStart(3,'0');
+const loadImg=src=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const order=[0,N-1];for(let s=64;s>=1;s=Math.floor(s/2)){for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i)}
+let k=0;async function w(){while(k<order.length){const i=order[k++];fr[i]=await loadImg('frames/'+S+'/f_'+pad(i)+'.webp');loaded++;bar.style.width=(loaded/N*100)+'%';if(loaded>=N)bar.style.opacity=0;draw(true)}}
+w();w();w();w();
+const near=i=>{if(fr[i])return fr[i];for(let d=1;d<N;d++){if(fr[i-d])return fr[i-d];if(fr[i+d])return fr[i+d]}return null};
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+// scroll progress -> frame (one continuous camera path)
+const MAP=[[0,0],[.32,65],[.44,101],[.74,124],[.86,150],[1,176]];
+function frameAt(p){for(let i=0;i<MAP.length-1;i++){const[a,fa]=MAP[i],[b,fb]=MAP[i+1];if(p<=b){const t=ease(cl((p-a)/(b-a),0,1));return fa+(fb-fa)*t}}return N-1}
+function size(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
+addEventListener('resize',size);
+const off=document.createElement('canvas');off.width=48;off.height=27;const ox=off.getContext('2d');
+const U={A:[0.36998,0.38455],D:[0.56167,0.38455],B:[0.37100,0.60794],C:[0.56118,0.60794]};
+const tags={A:document.getElementById('t0'),B:document.getElementById('t1'),C:document.getElementById('t2'),D:document.getElementById('t3')};
+let lastF=-1;
+function draw(force){
+  const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?cl(scrollY/max,0,1):0;
+  const f=frameAt(p);if(!force&&Math.abs(f-lastF)<.05)return;lastF=f;
+  const i0=Math.floor(f),i1=Math.min(N-1,i0+1),t=f-i0;const A=near(i0),B=near(i1);if(!A)return;
+  const iw=A.naturalWidth,ih=A.naturalHeight;let x,y,dw,dh;
+  const plan=f<100?cl(1-(100-f)/8,0,1):f>125?cl(1-(f-125)/6,0,1):1;
+  cx.fillStyle='#0b0f14';cx.fillRect(0,0,cv.width,cv.height);
+  if(mob){
+    ox.drawImage(A,0,0,48,27);const bs=Math.max(cv.width/48,cv.height/27);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+    cx.drawImage(off,(cv.width-48*bs)/2,(cv.height-27*bs)/2,48*bs,27*bs);cx.fillStyle='rgba(11,15,20,.55)';cx.fillRect(0,0,cv.width,cv.height);
+    const top0=cv.height*.10,bh=cv.height*.54;let s=bh/ih;const sp=cv.width*1.35/iw;s=s+(Math.min(s,sp)-s)*plan;
+    dw=iw*s;dh=ih*s;const fx=.5-.03*plan-.1*cl(1-f/40,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=top0+(bh-dh)/2;
+  }else{const s=Math.max(cv.width/iw,cv.height/ih);dw=iw*s;dh=ih*s;x=(cv.width-dw)/2;y=(cv.height-dh)/2}
+  cx.drawImage(A,x,y,dw,dh);if(B&&t>0.01){cx.globalAlpha=t;cx.drawImage(B,x,y,dw,dh);cx.globalAlpha=1}
+  if(mob){const top0=cv.height*.10,bh=cv.height*.54;let g=cx.createLinearGradient(0,top0-2,0,top0+cv.height*.07);g.addColorStop(0,'rgba(11,15,20,1)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,top0-2,cv.width,cv.height*.07+2);
+    g=cx.createLinearGradient(0,top0+bh-cv.height*.1,0,top0+bh+2);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,top0+bh-cv.height*.1,cv.width,cv.height*.1+2);
+    cx.fillStyle='rgba(11,15,20,.6)';cx.fillRect(0,0,cv.width,top0);cx.fillRect(0,top0+bh,cv.width,cv.height-top0-bh);}
+  const dpr=cv.width/innerWidth;
+  for(const key in tags){const el=tags[key];if(plan>.5){el.style.left=((x+U[key][0]*dw)/dpr)+'px';el.style.top=((y+(1-U[key][1])*dh)/dpr)+'px';el.style.opacity=(plan-.5)*2}else el.style.opacity=0}
+}
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;draw()})}},{passive:true});
+size();
+const secs=[...document.querySelectorAll('main section')],rail=document.getElementById('rail');
+secs.forEach(()=>rail.appendChild(document.createElement('b')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const i=secs.indexOf(e.target);[...rail.children].forEach((b,j)=>b.classList.toggle('on',j===i))}}),{threshold:.3});
+secs.forEach(s=>io.observe(s));
+const tagEls=[0,1,2,3].map(i=>document.getElementById('t'+i));
+document.querySelectorAll('.unit').forEach(u=>u.addEventListener('click',()=>{document.querySelectorAll('.unit').forEach(x=>x.classList.remove('sel'));u.classList.add('sel');tagEls.forEach((t,i)=>t.classList.toggle('hot',i===+u.dataset.u))}));
+const fm=n=>Math.round(n).toLocaleString('en-US');const $=id=>document.getElementById(id);
+function calc(){const pr=+$('price').value||0,dp=+$('dp').value,m=+$('months').value;$('dpv').textContent=dp;$('mv').textContent=m;const d=pr*dp/100;$('r1').textContent=fm(d)+' د.أ';$('r2').textContent=fm((pr-d)/m)+' د.أ'}
+['price','dp','months'].forEach(i=>$(i).addEventListener('input',calc));calc();
+window.__setP=p=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p*max);draw(true)};
+window.__ready=()=>loaded>=N;
+})();
+</script>
+</body>
+</html>
