@@ -252,15 +252,14 @@ function draw(force,fv){
   const plan=f<200?cl(1-(200-f)/14,0,1):f>250?cl(1-(f-250)/12,0,1):1;
   cx.fillStyle='#0b0f14';cx.fillRect(0,0,cv.width,cv.height);
   if(mob){
-    ox.drawImage(A,0,0,48,27);const bs=Math.max(cv.width/48,cv.height/27);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
-    cx.drawImage(off,(cv.width-48*bs)/2,(cv.height-27*bs)/2,48*bs,27*bs);cx.fillStyle='rgba(11,15,20,.55)';cx.fillRect(0,0,cv.width,cv.height);
-    const top0=cv.height*.10,bh=cv.height*.54;let s=bh/ih;const sp=cv.width*1.35/iw;s=s+(Math.min(s,sp)-s)*plan;
-    dw=iw*s;dh=ih*s;const fx=.5-.03*plan-.1*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=top0+(bh-dh)/2;
+    // full-bleed hero visual: fills the top ~3/4 of the screen and fades into the page colour (no blurred bands)
+    const bh=cv.height*.68;const s=bh/ih;dw=iw*s;dh=ih*s;
+    const fx=.47-.01*plan-.07*cl(1-f/80,0,1);x=cl(cv.width/2-fx*dw,cv.width-dw,0);y=0;
   }else{const s=Math.max(cv.width/iw,cv.height/ih);dw=iw*s;dh=ih*s;x=(cv.width-dw)/2;y=(cv.height-dh)/2}
   cx.drawImage(A,x,y,dw,dh);
-  if(mob){const top0=cv.height*.10,bh=cv.height*.54;let g=cx.createLinearGradient(0,top0-2,0,top0+cv.height*.07);g.addColorStop(0,'rgba(11,15,20,1)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,top0-2,cv.width,cv.height*.07+2);
-    g=cx.createLinearGradient(0,top0+bh-cv.height*.1,0,top0+bh+2);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,top0+bh-cv.height*.1,cv.width,cv.height*.1+2);
-    cx.fillStyle='rgba(11,15,20,.6)';cx.fillRect(0,0,cv.width,top0);cx.fillRect(0,top0+bh,cv.width,cv.height-top0-bh);}
+  if(mob){const H=cv.height,bh=H*.68;let g=cx.createLinearGradient(0,0,0,H*.16);g.addColorStop(0,'rgba(11,15,20,.75)');g.addColorStop(1,'rgba(11,15,20,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,H*.16);
+    g=cx.createLinearGradient(0,bh*.62,0,bh);g.addColorStop(0,'rgba(11,15,20,0)');g.addColorStop(.7,'rgba(11,15,20,.82)');g.addColorStop(1,'rgba(11,15,20,1)');cx.fillStyle=g;cx.fillRect(0,bh*.62,cv.width,bh*.38+1);
+    cx.fillStyle='#0b0f14';cx.fillRect(0,bh,cv.width,H-bh);}
   const dpr=cv.width/innerWidth;
   for(const key in tags){const el=tags[key];if(plan>.5){el.style.left=((x+U[key][0]*dw)/dpr)+'px';el.style.top=((y+(1-U[key][1])*dh)/dpr)+'px';el.style.opacity=(plan-.5)*2}else el.style.opacity=0}
 }
