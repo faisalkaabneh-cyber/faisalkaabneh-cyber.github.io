@@ -217,10 +217,11 @@ w();w();w();w();
 const near=i=>{if(fr[i])return fr[i];for(let d=1;d<N;d++){if(fr[i-d])return fr[i-d];if(fr[i+d])return fr[i+d]}return null};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 // scroll progress -> frame (one continuous camera path)
-// scroll -> frame, anchored to the sections so each text appears at the right moment
-const ANCH=[[0,0],[1,64],[2,128],[3,136],[4,206],[5,250],[6,345]];let MAP=[[0,0],[1,352]];
+// scroll -> frame, anchored to the text cards (viewport centre reaching a point in a section)
+const ANCH=[[0,0,0],[1,.5,64],[2,.5,128],[3,.55,136],[4,.15,206],[4,.75,246],[5,.5,250],[6,.45,345]];let MAP=[[0,0],[1,352]];
 function buildMap(){const secs=[...document.querySelectorAll('main section')];const max=document.documentElement.scrollHeight-innerHeight;
-  MAP=ANCH.map(([i,f])=>[cl((secs[i].offsetTop-innerHeight*.25)/max,0,1),f]);MAP[0][0]=0;MAP.push([1,352]);}
+  MAP=ANCH.map(([i,fr,f])=>[cl((secs[i].offsetTop+secs[i].offsetHeight*fr-innerHeight*.5)/max,0,1),f]);MAP[0][0]=0;MAP.push([1,352]);
+  for(let i=1;i<MAP.length;i++)if(MAP[i][0]<MAP[i-1][0])MAP[i][0]=MAP[i-1][0];}
 function frameAt(p){for(let i=0;i<MAP.length-1;i++){const[a,fa]=MAP[i],[b,fb]=MAP[i+1];if(p<=b){const t=b>a?ease(cl((p-a)/(b-a),0,1)):1;return fa+(fb-fa)*t}}return N-1}
 function size(){buildMap();const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;draw(true)}
 addEventListener('resize',size);
@@ -228,9 +229,10 @@ const off=document.createElement('canvas');off.width=48;off.height=27;const ox=o
 const U={A:[0.36998,0.38455],D:[0.56167,0.38455],B:[0.37100,0.60794],C:[0.56118,0.60794]};
 const tags={A:document.getElementById('t0'),B:document.getElementById('t1'),C:document.getElementById('t2'),D:document.getElementById('t3')};
 let lastF=-1;
-function draw(force){
+let curF=-1;
+function draw(force,fv){
   const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?cl(scrollY/max,0,1):0;
-  const f=frameAt(p);if(!force&&Math.abs(f-lastF)<.05)return;lastF=f;
+  const tf=frameAt(p);if(curF<0||force===true&&fv===undefined)curF=tf;const f=fv!==undefined?fv:curF;if(force!==true&&Math.abs(f-lastF)<.02)return;lastF=f;
   const i0=Math.floor(f),i1=Math.min(N-1,i0+1),t=f-i0;const A=near(i0),B=near(i1);if(!A)return;
   const iw=A.naturalWidth,ih=A.naturalHeight;let x,y,dw,dh;
   const plan=f<200?cl(1-(200-f)/14,0,1):f>250?cl(1-(f-250)/12,0,1):1;
@@ -248,7 +250,9 @@ function draw(force){
   const dpr=cv.width/innerWidth;
   for(const key in tags){const el=tags[key];if(plan>.5){el.style.left=((x+U[key][0]*dw)/dpr)+'px';el.style.top=((y+(1-U[key][1])*dh)/dpr)+'px';el.style.opacity=(plan-.5)*2}else el.style.opacity=0}
 }
-let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;draw()})}},{passive:true});
+function loop(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?cl(scrollY/max,0,1):0;const tf=frameAt(p);
+  if(curF<0)curF=tf;const d=tf-curF;curF+=Math.abs(d)<.02?d:d*.14;draw(false,curF);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 size();
 const secs=[...document.querySelectorAll('main section')],rail=document.getElementById('rail');
 secs.forEach(()=>rail.appendChild(document.createElement('b')));
@@ -259,7 +263,7 @@ document.querySelectorAll('.unit').forEach(u=>u.addEventListener('click',()=>{do
 const fm=n=>Math.round(n).toLocaleString('en-US');const $=id=>document.getElementById(id);
 function calc(){const pr=+$('price').value||0,dp=+$('dp').value,m=+$('months').value;$('dpv').textContent=dp;$('mv').textContent=m;const d=pr*dp/100;$('r1').textContent=fm(d)+' د.أ';$('r2').textContent=fm((pr-d)/m)+' د.أ'}
 ['price','dp','months'].forEach(i=>$(i).addEventListener('input',calc));calc();
-window.__setP=p=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p*max);draw(true)};
+window.__setP=p=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p*max);curF=frameAt(p);draw(true,curF)};
 window.__ready=()=>loaded>=N;
 })();
 </script>
