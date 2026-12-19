@@ -219,10 +219,11 @@ const pad=i=>String(i).padStart(3,'0');
 const loadImg=src=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(()=>r(im),()=>r(im))};im.onerror=()=>r(null);im.src=src});
 const order=[0,N-1];for(let s=128;s>=1;s=Math.floor(s/2)){for(let i=0;i<N;i+=s)if(!order.includes(i))order.push(i)}
 let k=0;async function w(){while(k<order.length){const i=order[k++];fr[i]=await loadImg('frames/'+S+'/f_'+pad(i)+'.webp');loaded++;bar.style.width=(loaded/N*100)+'%';const lp=document.getElementById('lpct');if(lp)lp.textContent=Math.round(loaded/N*100)+'%';if(loaded>=N){bar.style.opacity=0;const L=document.getElementById('loader');if(L){L.style.opacity=0;setTimeout(()=>L.remove(),600)}}draw(true)}}
-let hk=0;const hord=[];for(let s=64;s>=1;s=Math.floor(s/2)){for(let i=0;i<N-1;i+=s)if(!hord.includes(i))hord.push(i)}
-const hq=[];for(const i of hord)hq.push(['h',i]);for(const i of hord){hq.push(['a',i]);hq.push(['c',i])}
-async function hw(){while(hk<hq.length){const[t,i]=hq[hk++];const im=await loadImg('frames/'+S+'/'+t+'_'+pad(i)+'.webp');(t==='h'?hf:t==='a'?qa:qc)[i]=im}}
-w();w();w();w();const hc=setInterval(()=>{if(loaded>=N){clearInterval(hc);hw();hw();hw()}},200);
+// in-between frames load nearest-to-viewer first (where the camera is now, and just ahead of it)
+let hk=0;const HT=3*(N-1),hBusy=new Set();
+function nextH(){const c=Math.max(0,Math.min(N-2,Math.round(curF<0?0:curF)));for(let d=0;d<N;d++){for(const i of [c+d,c-d]){if(i<0||i>N-2)continue;for(const[t,arr]of[['h',hf],['a',qa],['c',qc]]){const k=t+i;if(!arr[i]&&!hBusy.has(k)){hBusy.add(k);return[t,i,arr]}}}}return null}
+async function hw(){let j;while((j=nextH())){const[t,i,arr]=j;arr[i]=await loadImg('frames/'+S+'/'+t+'_'+pad(i)+'.webp');hk++}}
+w();w();w();w();const hc=setInterval(()=>{if(loaded>=Math.min(N,48)){clearInterval(hc);hw();hw();hw()}},150);
 const near=i=>{if(fr[i])return fr[i];for(let d=1;d<N;d++){if(fr[i-d])return fr[i-d];if(fr[i+d])return fr[i+d]}return null};
 // quarter-frame steps (optical-flow in-betweens): f_ = frame, a_ = +.25, h_ = +.5, c_ = +.75
 let gran=.25;
@@ -279,7 +280,7 @@ const fm=n=>Math.round(n).toLocaleString('en-US');const $=id=>document.getElemen
 function calc(){const pr=+$('price').value||0,dp=+$('dp').value,m=+$('months').value;$('dpv').textContent=dp;$('mv').textContent=m;const d=pr*dp/100;$('r1').textContent=fm(d)+' د.أ';$('r2').textContent=fm((pr-d)/m)+' د.أ'}
 ['price','dp','months'].forEach(i=>$(i).addEventListener('input',calc));calc();
 window.__setP=p=>{const max=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p*max);curF=frameAt(p);draw(true,curF)};
-window.__ready=()=>loaded>=N;window.__hready=()=>hk>=hq.length;
+window.__ready=()=>loaded>=N;window.__hready=()=>hk>=HT;
 })();
 </script>
 </body>
